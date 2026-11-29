@@ -11,8 +11,8 @@ const {PercentRow} = Me.imports.preferences.percentRow;
 const {connectWhileAlive, schemaRange} = Me.imports.preferences.util;
 const {switchRow} = Me.imports.preferences.switchRow;
 
-// The "Zoom" page: on/off, default magnification, zoom step, crosshairs
-// and the remembered displays.
+// The "Zoom" page: on/off, default magnification, zoom step, smooth
+// movement, Super+scroll, crosshairs and the remembered displays.
 var ZoomPage = class ZoomPage {
     constructor(settings) {
         this.page = new Adw.PreferencesPage({title: 'Zoom', icon_name: 'zoom-in-symbolic'});
@@ -35,6 +35,11 @@ var ZoomPage = class ZoomPage {
         }));
 
         group.add(this._smoothRow(settings));
+
+        group.add(switchRow(settings, Keys.SCROLL_ZOOM, {
+            title: 'Zoom with Super+scroll',
+            subtitle: 'Hold Super and scroll over any window to zoom the display under the pointer',
+        }));
 
         this.page.add(group);
         this.page.add(new CrosshairsGroup(settings).group);

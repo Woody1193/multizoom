@@ -13,6 +13,7 @@ const {CrosshairSettings} = Me.imports.lib.ui.crosshairSettings;
 const {Keybindings} = Me.imports.lib.input.keybindings;
 const {MonitorIds} = Me.imports.lib.monitors.monitorIds;
 const {MonitorStates} = Me.imports.lib.monitors.monitorStates;
+const {WindowDrag} = Me.imports.lib.input.windowDrag;
 const {ZoomSession} = Me.imports.lib.zoom.zoomSession;
 const {guard, safely} = Me.imports.lib.common.safety;
 
@@ -26,6 +27,7 @@ class MultiZoom {
     enable() {
         this._settings = ExtensionUtils.getSettings();
         this._crosshairSettings = new CrosshairSettings(this._settings);
+        this._windowDrag = new WindowDrag();
         this._session = null;
         this._onError = e => this._fail(e);
 
@@ -62,6 +64,7 @@ class MultiZoom {
         this._builtin = null;
         this._states = null;
         this._crosshairSettings = null;
+        this._windowDrag = null;
         this._settings = null;
     }
 
@@ -78,6 +81,10 @@ class MultiZoom {
     // desktop's own animations are off.
     _smooth() {
         return this._settings.get_boolean(Keys.SMOOTH_MOVEMENT) && St.Settings.get().enable_animations;
+    }
+
+    _zoomStep() {
+        return this._settings.get_double(Keys.ZOOM_STEP);
     }
 
     // Read when a monitor is first seen, so a new default applies at once.
@@ -124,7 +131,7 @@ class MultiZoom {
     // on/off acts on a running session only.
     _shortcutActions() {
         const guarded = fn => guard(fn, this._onError);
-        const step = () => this._settings.get_double(Keys.ZOOM_STEP);
+        const step = () => this._zoomStep();
 
         return {
             'toggle-zoom': guarded(() => this._toggle()),
@@ -147,6 +154,9 @@ class MultiZoom {
         this._builtin.takeOver();
         this._session = new ZoomSession(this._states, m => this._ids.idOf(m), {
             smooth: () => this._smooth(),
+            zoomStep: () => this._zoomStep(),
+            scrollZoom: () => this._settings.get_boolean(Keys.SCROLL_ZOOM),
+            windowDrag: this._windowDrag,
             crosshairSettings: this._crosshairSettings,
             onError: this._onError,
         });
