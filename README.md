@@ -29,8 +29,11 @@ Works on GNOME Shell 42 (Ubuntu and Pop!_OS 22.04), tested on X11.
 | Super+Alt+Down | Zoom out on the monitor under the pointer |
 | Super+Alt+K | Lock or unlock the view on the monitor under the pointer |
 | Super+Alt+Shift+K | Unlock every monitor |
+| Super+scroll | Zoom in (up) or out (down) on the monitor under the pointer, over any window |
 
-Each zoom step adds or removes 25% (the `zoom-step` setting), so levels stay round: 200%, 225%, 250%. Zoom in, zoom out and lock act on a running zoom only.
+Each zoom step adds or removes 25% (the `zoom-step` setting), so levels stay round: 200%, 225%, 250%. Each wheel click is one step; touchpad scrolling adds up to steps. Zoom in, zoom out, lock and Super+scroll act on a running zoom only.
+
+On X11 an application gets a scroll before the desktop does, so while Super is held MultiZoom puts an invisible layer over the screen to catch it. Super+drag still moves windows and Super+right-drag (or middle-drag, per GNOME's window settings) still resizes them: MultiZoom starts the same move or resize. Super+click to open a window's menu is lost while the layer is up. Turn Super+scroll off in the settings window (`scroll-zoom`).
 
 ## Settings
 
@@ -42,7 +45,7 @@ gnome-extensions prefs multizoom@woody1193.github.io
 
 It works like GNOME Settings, and every change applies straight away:
 
-- **Zoom:** switch zoom on or off, set the default magnification and the zoom step, and turn smooth movement on or off.
+- **Zoom:** switch zoom on or off, set the default magnification and the zoom step, and turn smooth movement and Super+scroll on or off.
 - **Crosshairs:** show them, choose the lines and the circle, and set whether they overlap the pointer, their thickness, length and colour. All but the lines and circle are GNOME's own magnifier settings (`org.gnome.desktop.a11y.magnifier`), shared with GNOME Settings.
 - **Displays:** every display MultiZoom remembers, whether it's connected, and its magnification. Change a level, or forget a display so it starts at the default next time.
 - **Keyboard Shortcuts:** select a shortcut and press the new keys. Esc cancels and Backspace disables it. A combination already used by the desktop shows who has it and offers to replace it.
@@ -54,6 +57,7 @@ Behind the window, all settings are GSettings keys in `org.gnome.shell.extension
 | `default-zoom` | `2.0` | Zoom level for a monitor seen for the first time |
 | `zoom-step` | `0.25` | Amount added or removed by each zoom in or out (0.25 = 25%) |
 | `smooth-movement` | `true` | Glide to focus, the text cursor, new zoom levels and the pointer after unlocking |
+| `scroll-zoom` | `true` | Zoom with Super+scroll while zoom is on |
 | `crosshair-lines` | `'straight'` | Crosshair lines: `straight`, `diagonal`, `both` or `none` |
 | `crosshair-circle` | `false` | Draw a circle around the pointer with the crosshairs |
 | `crosshair-circle-radius` | `50` | The circle's radius in screen pixels (10 to 500) |

@@ -35,6 +35,7 @@ const ownKeys = [
     Keys.ZOOM_STEP,
     Keys.SMOOTH_MOVEMENT,
     Keys.MONITOR_ZOOMS,
+    Keys.SCROLL_ZOOM,
     Keys.CROSSHAIR_LINES,
     Keys.CROSSHAIR_CIRCLE,
     Keys.CROSSHAIR_CIRCLE_RADIUS,
@@ -60,3 +61,9 @@ const magnifierKeys = keysOf(`/usr/share/glib-2.0/schemas/${Keys.MAGNIFIER_SCHEM
 
 for (const key of Object.values(Keys.CROSSHAIRS))
     ok(magnifierKeys.has(key), `GNOME's magnifier schema has key ${key}`);
+
+// GNOME's window settings, also from gsettings-desktop-schemas.
+const wmKeys = keysOf(`/usr/share/glib-2.0/schemas/${Keys.WM_SCHEMA}.gschema.xml`);
+
+for (const key of Object.values(Keys.WM))
+    ok(wmKeys.has(key), `GNOME's window schema has key ${key}`);
