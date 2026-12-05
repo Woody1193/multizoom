@@ -24,11 +24,23 @@ const ZOOM_OUT = -1;
 // fail-safe, and switches zoom on and off, also when the preferences window
 // changes the settings. The zooming itself is ZoomSession.
 class MultiZoom {
+    // If any part fails, undo what was done before GNOME marks MultiZoom as
+    // failed, so no shortcut or signal is left behind.
     enable() {
+        this._session = null;
+
+        try {
+            this._create();
+        } catch (e) {
+            this.disable();
+            throw e;
+        }
+    }
+
+    _create() {
         this._settings = ExtensionUtils.getSettings();
         this._crosshairSettings = new CrosshairSettings(this._settings);
         this._windowDrag = new WindowDrag();
-        this._session = null;
         this._onError = e => this._fail(e);
 
         this._states = new MonitorStates(
@@ -53,11 +65,11 @@ class MultiZoom {
         // disables MultiZoom themselves, leave zoom off.
         const keepZoomed = this._session !== null && Main.sessionMode.isLocked;
 
-        safely(() => this._settings.disconnectObject(this));
+        safely(() => this._settings?.disconnectObject(this));
         safely(() => this._endSession());
-        safely(() => this._keybindings.destroy());
-        safely(() => this._builtin.release(keepZoomed));
-        safely(() => this._ids.destroy());
+        safely(() => this._keybindings?.destroy());
+        safely(() => this._builtin?.release(keepZoomed));
+        safely(() => this._ids?.destroy());
 
         this._ids = null;
         this._keybindings = null;
