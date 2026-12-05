@@ -9,6 +9,7 @@ const Me = ExtensionUtils.getCurrentExtension();
 const Keys = Me.imports.lib.common.settingsKeys;
 const Viewport = Me.imports.lib.zoom.viewport;
 const {BuiltinMagnifier} = Me.imports.lib.zoom.builtinMagnifier;
+const {ColorEffectSettings} = Me.imports.lib.ui.colorEffectSettings;
 const {CrosshairSettings} = Me.imports.lib.ui.crosshairSettings;
 const {Keybindings} = Me.imports.lib.input.keybindings;
 const {MonitorIds} = Me.imports.lib.monitors.monitorIds;
@@ -40,6 +41,7 @@ class MultiZoom {
     _create() {
         this._settings = ExtensionUtils.getSettings();
         this._crosshairSettings = new CrosshairSettings(this._settings);
+        this._colorEffectSettings = new ColorEffectSettings();
         this._windowDrag = new WindowDrag();
         this._onError = e => this._fail(e);
 
@@ -76,6 +78,7 @@ class MultiZoom {
         this._builtin = null;
         this._states = null;
         this._crosshairSettings = null;
+        this._colorEffectSettings = null;
         this._windowDrag = null;
         this._settings = null;
     }
@@ -170,6 +173,7 @@ class MultiZoom {
             scrollZoom: () => this._settings.get_boolean(Keys.SCROLL_ZOOM),
             windowDrag: this._windowDrag,
             crosshairSettings: this._crosshairSettings,
+            colorEffectSettings: this._colorEffectSettings,
             onError: this._onError,
         });
 

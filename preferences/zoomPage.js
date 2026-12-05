@@ -5,6 +5,7 @@ const {Adw, Gio} = imports.gi;
 const Me = imports.misc.extensionUtils.getCurrentExtension();
 
 const Keys = Me.imports.lib.common.settingsKeys;
+const {ColorEffectsGroup} = Me.imports.preferences.colorEffectsGroup;
 const {CrosshairsGroup} = Me.imports.preferences.crosshairsGroup;
 const {MonitorsGroup} = Me.imports.preferences.monitorsGroup;
 const {PercentRow} = Me.imports.preferences.percentRow;
@@ -12,7 +13,8 @@ const {connectWhileAlive, schemaRange} = Me.imports.preferences.util;
 const {switchRow} = Me.imports.preferences.switchRow;
 
 // The "Zoom" page: on/off, default magnification, zoom step, smooth
-// movement, Super+scroll, crosshairs and the remembered displays.
+// movement, Super+scroll, crosshairs, colour effects and the remembered
+// displays.
 var ZoomPage = class ZoomPage {
     constructor(settings) {
         this.page = new Adw.PreferencesPage({title: 'Zoom', icon_name: 'zoom-in-symbolic'});
@@ -43,6 +45,7 @@ var ZoomPage = class ZoomPage {
 
         this.page.add(group);
         this.page.add(new CrosshairsGroup(settings).group);
+        this.page.add(new ColorEffectsGroup().group);
         this.page.add(new MonitorsGroup(settings).group);
     }
 

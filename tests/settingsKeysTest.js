@@ -59,7 +59,7 @@ eq([...Keys.SHORTCUTS].sort().join(), shortcutKeys.sort().join(), 'SHORTCUTS lis
 // GNOME's magnifier schema, which ships with gsettings-desktop-schemas.
 const magnifierKeys = keysOf(`/usr/share/glib-2.0/schemas/${Keys.MAGNIFIER_SCHEMA}.gschema.xml`);
 
-for (const key of Object.values(Keys.CROSSHAIRS))
+for (const key of [...Object.values(Keys.CROSSHAIRS), ...Object.values(Keys.COLOR_EFFECTS).flat()])
     ok(magnifierKeys.has(key), `GNOME's magnifier schema has key ${key}`);
 
 // GNOME's window settings, also from gsettings-desktop-schemas.
